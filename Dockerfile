@@ -12,6 +12,6 @@ ENTRYPOINT ["gow", "run", "./cmd/registration_relay"]
 
 
 FROM alpine:3.24
-RUN apk add --no-cache ca-certificates
+RUN apk upgrade --no-cache && apk add --no-cache ca-certificates
 COPY --from=builder /build/registration_relay /
 ENTRYPOINT ["/registration_relay"]
